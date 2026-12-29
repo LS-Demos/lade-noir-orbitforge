@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e9e7e0">
+<meta name="description" content="Girish Lade — UI/UX Designer, Full-Stack Developer and Founder of LadeStack. Building useful, browser-first digital products.">
+<title>Girish Lade — Orbitforge</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --paper: #e9e7e0;
+    --ink: #111111;
+    --muted: #62615d;
+    --red: #e32119;
+    --line: #b9b7b0;
+    --display: "Barlow Condensed", Impact, sans-serif;
+    --body: "Space Grotesk", Arial, sans-serif;
+    --mono: "IBM Plex Mono", monospace;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+}
+
+body {
+    background: #191919;
+    color: var(--ink);
+    font-family: var(--body);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding: 42px 24px;
+}
+
+::selection {
+    background: var(--red);
+    color: white;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 5px;
+}
+
+.page {
+    position: relative;
+    max-width: 1440px;
+    margin: auto;
+    background: var(--paper);
+    overflow: hidden;
+    box-shadow: 0 25px 90px #0005;
+}
+
+.progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 4px;
+    background: var(--red);
+    z-index: 100;
+}
+
+.mono {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.kicker {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    font-family: var(--mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+}
+
+.kicker::after {
+    content: "";
+    width: 55px;
+    height: 1px;
+    background: currentColor;
+    opacity: .6;
+}
+
+.label {
+    font-size: 10px;
+    letter-spacing: .13em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+.section-title {
+    font-family: var(--display);
+    font-weight: 900;
+    font-size: clamp(46px, 6.4vw, 96px);
+    line-height: .83;
+    letter-spacing: -.025em;
+    text-transform: uppercase;
+}
+
+.button {
+    display: inline-flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    background: var(--ink);
+    color: white;
+    padding: 15px 23px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    transition: background .3s, transform .3s;
+}
+
+.button:hover {
+    background: var(--red);
+    transform: translateY(-3px);
+}
+
+.button.red {
+    background: var(--red);
+}
+
+.button.red:hover {
+    background: var(--ink);
+}
+
+.arrow {
+    font-size: 21px;
+    line-height: 1;
+    font-weight: 400;
+}
+
+.circle-arrow {
+    display: grid;
+    place-items: center;
+    height: 41px;
+    width: 41px;
+    flex-shrink: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    font-size: 21px;
+    transition: .3s;
+}
+
+/* HEADER */
+
+.header {
+    min-height: 88px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 20px 4%;
+    border-bottom: 1px solid var(--line);
+    gap: 30px;
+}
+
+.identity {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.logo {
+    font-family: var(--display);
+    font-size: 38px;
+    font-weight: 900;
+    letter-spacing: -.04em;
+    line-height: .9;
+    white-space: nowrap;
+}
+
+.logo span {
+    color: var(--red);
+}
+
+.identity-description {
+    max-width: 200px;
+    padding-left: 20px;
+    border-left: 1px solid var(--line);
+    font-size: 10px;
+    line-height: 1.5;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: .07em;
+}
+
+.nav {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav a {
+    position: relative;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.nav a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 0;
+    height: 2px;
+    background: var(--red);
+    transition: .3s;
+}
+
+.nav a:hover::after {
+    width: 100%;
+}
+
+.header-end {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 13px;
+}
+
+.signal {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--red);
+    box-shadow: 0 0 0 0 #e3211950;
+    animation: pulse 2.5s infinite;
+}
+
+@keyframes pulse {
+    70% {
+        box-shadow: 0 0 0 10px #e3211900;
+    }
+    100% {
+        box-shadow: 0 0 0 0 #e3211900;
+    }
+}
+
+.menu-toggle {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--ink);
+    font-size: 26px;
+}
+
+/* HERO */
+
+.hero {
+    display: grid;
+    grid-template-columns: 53% 47%;
+    min-height: 590px;
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-copy {
+    position: relative;
+    padding: 48px 7.5% 45px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+}
+
+.hero-copy .kicker {
+    margin-bottom: 35px;
+}
+
+.hero-title {
+    font-family: var(--display);
+    font-size: clamp(76px, 10.3vw, 155px);
+    line-height: .77;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: -.025em;
+}
+
+.hero-title span {
+    display: block;
+}
+
+.hero-title .outline {
+    color: transparent;
+    -webkit-text-stroke: 1.8px var(--ink);
+}
+
+.hero-title .accent {
+    color: var(--red);
+}
+
+.hero-description {
+    margin: 32px 0 26px;
+    max-width: 390px;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+}
+
+.hero-bottom {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    justify-content: space-between;
+}
+
+.hero-credit {
+    font-family: var(--mono);
+    font-size: 9px;
+    line-height: 1.7;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.hero-art {
+    position: relative;
+    overflow: hidden;
+    min-height: 100%;
+    isolation: isolate;
+    background: #141414;
+}
+
+.hero-art img {
+    position: absolute;
+    inset: 0;
+    filter: grayscale(1) contrast(1.15);
+    object-position: 50% 48%;
+    transition: transform 1s ease;
+}
+
+.hero-art:hover img {
+    transform: scale(1.045);
+}
+
+.hero-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(
+        180deg,
+        #0004 0%,
+        transparent 35%,
+        transparent 65%,
+        #000b 100%
+    );
+}
+
+.orbit {
+    position: absolute;
+    z-index: 2;
+    width: 72%;
+    aspect-ratio: 1;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    top: 9%;
+    left: 14%;
+    pointer-events: none;
+}
+
+.orbit::before,
+.orbit::after {
+    content: "";
+    position: absolute;
+    background: var(--red);
+}
+
+.orbit::before {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    top: 9%;
+    right: 17%;
+    box-shadow: 0 0 18px var(--red);
+}
+
+.orbit::after {
+    width: 28px;
+    height: 2px;
+    bottom: 10%;
+    left: 9%;
+}
+
+.art-heading {
+    position: absolute;
+    top: 26px;
+    left: 28px;
+    right: 28px;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    color: white;
+}
+
+.art-caption {
+    position: absolute;
+    bottom: 28px;
+    left: 28px;
+    right: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    color: white;
+    z-index: 3;
+}
+
+.art-caption strong {
+    font-family: var(--display);
+    font-size: clamp(34px, 4vw, 62px);
+    font-weight: 900;
+    line-height: .85;
+    text-transform: uppercase;
+}
+
+.art-caption span {
+    max-width: 95px;
+    text-align: right;
+    font-size: 10px;
+    font-family: var(--mono);
+}
+
+/* INTRO STRIP */
+
+.ticker {
+    background: var(--red);
+    color: white;
+    white-space: nowrap;
+    overflow: hidden;
+    padding: 13px 0;
+}
+
+.ticker-track {
+    width: max-content;
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    animation: ticker 30s linear infinite;
+}
+
+.ticker-group {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+}
+
+.ticker span {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+
+.ticker i {
+    font-style: normal;
+    font-size: 19px;
+}
+
+@keyframes ticker {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* ABOUT */
+
+.about {
+    display: grid;
+    grid-template-columns: 1fr .85fr;
+    border-bottom: 1px solid var(--line);
+}
+
+.about-content {
+    padding: 50px 7%;
+}
+
+.about-content .section-title {
+    margin: 35px 0 25px;
+}
+
+.about-content p {
+    max-width: 525px;
+    color: #43433f;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+.about-content p + p {
+    margin-top: 14px;
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .07em;
+    margin-top: 25px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid var(--ink);
+    transition: color .2s;
+}
+
+.text-link:hover {
+    color: var(--red);
+    border-color: var(--red);
+}
+
+.about-visual {
+    position: relative;
+    min-height: 390px;
+    margin: 24px 24px 24px 0;
+    overflow: hidden;
+    background: #292929;
+}
+
+.about-visual img {
+    filter: grayscale(1) contrast(1.2);
+    transition: transform .7s;
+}
+
+.about-visual:hover img {
+    transform: scale(1.05);
+}
+
+.image-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 12px 18px;
+    display: flex;
+    justify-content: space-between;
+    background: #111d;
+    color: white;
+}
+
+/* SERVICES */
+
+.services {
+    display: grid;
+    grid-template-columns: .7fr 1fr;
+    border-bottom: 1px solid var(--line);
+}
+
+.services-intro {
+    padding: 45px 8%;
+    background: #dcdad3;
+    border-right: 1px solid var(--line);
+}
+
+.services-intro .section-title {
+    margin: 28px 0 22px;
+}
+
+.services-intro p {
+    max-width: 320px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+.service-list {
+    padding: 10px 5%;
+}
+
+.service {
+    display: grid;
+    grid-template-columns: 32px 1fr auto;
+    align-items: center;
+    gap: 18px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+    transition: .3s;
+}
+
+.service:last-child {
+    border-bottom: none;
+}
+
+.service:hover {
+    padding-left: 12px;
+    color: var(--red);
+}
+
+.service-number {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.service h3 {
+    font-family: var(--display);
+    font-size: clamp(27px, 3.5vw, 42px);
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.service p {
+    font-size: 12px;
+    color: var(--muted);
+    padding-top: 6px;
+}
+
+/* PROJECTS */
+
+.projects {
+    padding: 45px 4% 50px;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.section-header .section-title {
+    margin-top: 22px;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 20px;
+}
+
+.project {
+    min-width: 0;
+}
+
+.project-image {
+    height: 240px;
+    position: relative;
+    background: #242424;
+    overflow: hidden;
+}
+
+.project-image img {
+    filter: grayscale(1) contrast(1.15);
+    transition: .6s cubic-bezier(.2,.7,.3,1);
+}
+
+.project:hover img {
+    transform: scale(1.07);
+    filter: grayscale(.4) contrast(1.1);
+}
+
+.project-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(0deg, #000a, transparent 70%);
+    pointer-events: none;
+}
+
+.project-index {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 2;
+    color: white;
+    border: 1px solid #ffffff70;
+    padding: 6px 10px;
+    font-family: var(--mono);
+    font-size: 10px;
+}
+
+.project-visual-title {
+    position: absolute;
+    left: 20px;
+    bottom: 18px;
+    z-index: 2;
+    color: white;
+    font-family: var(--display);
+    font-size: clamp(30px, 4vw, 58px);
+    font-weight: 900;
+    line-height: .85;
+    text-transform: uppercase;
+}
+
+.project-visual-title span {
+    color: #ff4136;
+}
+
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 19px 0 13px;
+}
+
+.project-meta h3 {
+    font-family: var(--display);
+    font-size: 30px;
+    line-height: 1;
+    font-weight: 800;
+    text-transform: uppercase;
+}
+
+.project-meta p {
+    font-size: 11px;
+    margin-top: 6px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.project:hover .circle-arrow {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+    transform: rotate(-15deg);
+}
+
+.project-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+/* PRODUCT DIRECTORY */
+
+.ecosystem {
+    padding: 0 4%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border-bottom: 1px solid var(--line);
+}
+
+.ecosystem-link {
+    padding: 28px 20px;
+    border-right: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    transition: .3s;
+}
+
+.ecosystem-link:last-child {
+    border-right: none;
+}
+
+.ecosystem-link:hover {
+    background: var(--ink);
+    color: white;
+}
+
+.ecosystem-link h3 {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.ecosystem-link p {
+    font-size: 11px;
+    margin-top: 4px;
+    opacity: .7;
+}
+
+/* PHILOSOPHY */
+
+.philosophy {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: #161616;
+    color: var(--paper);
+}
+
+.philosophy-copy {
+    padding: 48px 8%;
+}
+
+.philosophy .section-title {
+    margin: 28px 0;
+}
+
+.philosophy .section-title span {
+    color: #f0342b;
+}
+
+.philosophy p {
+    color: #aaa9a4;
+    max-width: 410px;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.principles {
+    padding: 25px 7%;
+    border-left: 1px solid #444;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.principle {
+    display: grid;
+    grid-template-columns: 35px 1fr;
+    gap: 15px;
+    padding: 25px 0;
+    border-bottom: 1px solid #444;
+}
+
+.principle:last-child {
+    border-bottom: 0;
+}
+
+.principle span {
+    color: #ff4b40;
+    font-family: var(--mono);
+    font-size: 11px;
+}
+
+.principle h3 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.principle p {
+    font-size: 12px;
+    margin-top: 8px;
+    line-height: 1.7;
+}
+
+/* CONTACT */
+
+.contact {
+    position: relative;
+    min-height: 400px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--line);
+}
+
+.contact-content {
+    position: relative;
+    padding: 50px 8%;
+    z-index: 2;
+}
+
+.contact-content .section-title {
+    margin: 28px 0;
+    font-size: clamp(64px, 8.5vw, 115px);
+}
+
+.contact-content .section-title span {
+    color: var(--red);
+}
+
+.contact-content p {
+    font-size: 13px;
+    margin-bottom: 26px;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+}
+
+.contact-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.copy-button {
+    border: 1px solid var(--ink);
+    background: transparent;
+    padding: 14px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: .3s;
+}
+
+.copy-button:hover {
+    background: var(--ink);
+    color: white;
+}
+
+.contact-art {
+    position: relative;
+    overflow: hidden;
+    background: #121212;
+    min-height: 330px;
+}
+
+.contact-art img {
+    filter: grayscale(1) contrast(1.4);
+}
+
+.contact-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(145deg, transparent 30%, #0009);
+}
+
+.contact-mark {
+    position: absolute;
+    color: var(--red);
+    font-size: 140px;
+    line-height: 1;
+    z-index: 1;
+    top: 12%;
+    left: 8%;
+    font-family: var(--display);
+    font-weight: 700;
+}
+
+.contact-coordinate {
+    position: absolute;
+    z-index: 2;
+    right: 20px;
+    bottom: 20px;
+    color: white;
+    text-align: right;
+}
+
+#copy-status {
+    margin-top: 12px;
+    min-height: 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 30px 4%;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.socials {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+    flex-wrap: wrap;
+}
+
+.socials a {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: color .2s;
+}
+
+.socials a:hover {
+    color: var(--red);
+}
+
+.copyright {
+    font-size: 10px;
+    color: var(--muted);
+    font-family: var(--mono);
+    text-transform: uppercase;
+}
+
+.back-top {
+    border: 1px solid var(--ink);
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    transition: .3s;
+}
+
+.back-top:hover {
+    background: var(--red);
+    border-color: var(--red);
+    color: white;
+}
+
+/* MOTION */
+
+.js .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity .65s ease, transform .65s ease;
+}
+
+.js .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+    body {
+        padding: 24px 15px;
+    }
+
+    .header {
+        gap: 18px;
+    }
+
+    .identity-description {
+        display: none;
+    }
+
+    .hero {
+        min-height: 530px;
+    }
+
+    .hero-title {
+        font-size: clamp(74px, 11vw, 120px);
+    }
+
+    .project-image {
+        height: 210px;
+    }
+}
+
+@media (max-width: 780px) {
+    body {
+        padding: 0;
+    }
+
+    .header {
+        position: relative;
+        grid-template-columns: 1fr auto;
+        padding: 20px 24px;
+        min-height: 70px;
+        gap: 15px;
+    }
+
+    .header-end {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 10;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+        padding: 25px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+        display: none;
+    }
+
+    .nav.open {
+        display: flex;
+    }
+
+    .hero {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-copy {
+        padding: 35px 6% 30px;
+    }
+
+    .hero-copy .kicker {
+        margin-bottom: 30px;
+    }
+
+    .hero-title {
+        font-size: clamp(82px, 17vw, 145px);
+    }
+
+    .hero-description {
+        font-size: 14px;
+        margin-top: 25px;
+    }
+
+    .hero-art {
+        min-height: 440px;
+    }
+
+    .about,
+    .services,
+    .philosophy,
+    .contact {
+        grid-template-columns: 1fr;
+    }
+
+    .about-content,
+    .services-intro,
+    .philosophy-copy,
+    .contact-content {
+        padding: 36px 6%;
+    }
+
+    .about-visual {
+        margin: 0 6% 30px;
+        min-height: 270px;
+        height: 48vw;
+    }
+
+    .services-intro {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .service-list {
+        padding: 5px 6%;
+    }
+
+    .projects {
+        padding: 36px 6%;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px 15px;
+    }
+
+    .project:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .project:first-child .project-image {
+        height: 300px;
+    }
+
+    .section-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .section-header .text-link {
+        margin-top: 8px;
+    }
+
+    .ecosystem {
+        grid-template-columns: 1fr;
+        padding: 0 6%;
+    }
+
+    .ecosystem-link {
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 22px 4px;
+    }
+
+    .ecosystem-link:last-child {
+        border-bottom: 0;
+    }
+
+    .principles {
+        padding: 0 6% 25px;
+        border-left: none;
+    }
+
+    .contact-art {
+        height: 300px;
+    }
+
+    .footer {
+        padding: 26px 6%;
+    }
+
+    .socials {
+        gap: 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    .hero-title {
+        font-size: clamp(75px, 19vw, 105px);
+    }
+
+    .hero-credit {
+        display: none;
+    }
+
+    .hero-art {
+        min-height: 340px;
+    }
+
+    .hero-bottom {
+        justify-content: flex-start;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project:first-child {
+        grid-column: auto;
+    }
+
+    .project-image,
+    .project:first-child .project-image {
+        height: 230px;
+    }
+
+    .footer {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .contact-content .section-title {
+        font-size: 72px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .js .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<div class="page" id="top">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="identity">
+            <a href="#top" class="logo" aria-label="Girish Lade home">
+                LADE<span>/</span>
+            </a>
+
+            <div class="identity-description">
+                Design · Development<br>
+                Independent Creator
+            </div>
+        </div>
+
+        <nav class="nav" id="navigation" aria-label="Main navigation">
+            <a href="#about">About</a>
+            <a href="#services">Expertise</a>
+            <a href="#projects">Work</a>
+            <a href="#philosophy">Approach</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+        <div class="header-end">
+            <span class="mono">Building What's Next</span>
+            <span class="signal" aria-hidden="true"></span>
+        </div>
+
+        <button
+            class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation"
+            aria-controls="navigation"
+            aria-expanded="false">
+            ☰
+        </button>
+
+    </header>
+
+    <main>
+
+        <!-- HERO -->
+
+        <section class="hero">
+
+            <div class="hero-copy">
+
+                <div class="kicker">
+                    Girish Lade — Portfolio
+                </div>
+
+                <h1 class="hero-title">
+                    <span>Think.</span>
+                    <span class="outline">Design.</span>
+                    <span class="accent">Build.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Engineering ideas into powerful digital experiences.
+                    Building products for a better web.
+                </p>
+
+                <div class="hero-bottom">
+                    <a href="#projects" class="button red">
+                        Explore my work
+                        <span class="arrow">↗</span>
+                    </a>
+
+                    <div class="hero-credit">
+                        Product Designer<br>
+                        Full-Stack Developer<br>
+                        Founder of LadeStack
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="hero-art">
+
+                <img
+                    src="https://images.unsplash.com/photo-1494022299300-899b96e49893?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="Astronaut floating in outer space"
+                    fetchpriority="high">
+
+                <div class="orbit" aria-hidden="true"></div>
+
+                <div class="art-heading mono">
+                    <span>Orbitforge® Concept</span>
+                    <span>✳</span>
+                </div>
+
+                <div class="art-caption">
+                    <strong>
+                        Beyond<br>
+                        Boundaries.
+                    </strong>
+
+                    <span>
+                        Explore.<br>
+                        Experiment.<br>
+                        Create.
+                    </span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TICKER -->
+
+        <div class="ticker" aria-label="Design, development and innovation">
+            <div class="ticker-track" aria-hidden="true">
+
+                <div class="ticker-group">
+                    <span>UI/UX Design</span><i>✳</i>
+                    <span>Full-Stack Development</span><i>✳</i>
+                    <span>Browser-First Products</span><i>✳</i>
+                    <span>Creative Engineering</span><i>✳</i>
+                    <span>Artificial Intelligence</span><i>✳</i>
+                </div>
+
+                <div class="ticker-group">
+                    <span>UI/UX Design</span><i>✳</i>
+                    <span>Full-Stack Development</span><i>✳</i>
+                    <span>Browser-First Products</span><i>✳</i>
+                    <span>Creative Engineering</span><i>✳</i>
+                    <span>Artificial Intelligence</span><i>✳</i>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ABOUT -->
+
+        <section class="about" id="about">
+
+            <div class="about-content reveal">
+
+                <div class="kicker">The Person Behind the Products</div>
+
+                <h2 class="section-title">
+                    More than<br>
+                    a developer.
+                </h2>
+
+                <p>
+                    I'm Girish Lade, an independent UI/UX designer,
+                    full-stack developer and founder of LadeStack.
+                    I combine an engineering mindset with creative
+                    design to build useful digital products.
+                </p>
+
+                <p>
+                    With a foundation in mechanical engineering,
+                    I explore the intersection of software, design,
+                    browser-native computing and artificial intelligence.
+                    My goal is to make powerful technology simpler,
+                    more accessible and more privacy-conscious.
+                </p>
+
+                <a href="https://ladestack.in/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="text-link">
+                    Discover LadeStack
+                    <span class="arrow">↗</span>
+                </a>
+
+            </div>
+
+            <div class="about-visual">
+
+                <!-- Actual architectural photography, used illustratively -->
+
+                <img
+                    src="https://images.unsplash.com/photo-1484882918957-e9f6567be3c8?auto=format&amp;fit=crop&amp;w=1000&amp;q=85"
+                    alt="Monochrome brutalist architectural geometry"
+                    loading="lazy">
+
+                <div class="image-caption mono">
+                    <span>Structure meets imagination</span>
+                    <span>GL / Design</span>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- EXPERTISE -->
+
+        <section class="services" id="services">
+
+            <div class="services-intro reveal">
+
+                <div class="kicker">Capabilities</div>
+
+                <h2 class="section-title">
+                    What<br>
+                    I do.
+                </h2>
+
+                <p>
+                    Building at the intersection of design,
+                    engineering and emerging technologies.
+                </p>
+
+            </div>
+
+            <div class="service-list">
+
+                <article class="service">
+                    <span class="service-number">01</span>
+                    <div>
+                        <h3>UI/UX Design</h3>
+                        <p>Design systems, interfaces and responsive experiences.</p>
+                    </div>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </article>
+
+                <article class="service">
+                    <span class="service-number">02</span>
+                    <div>
+                        <h3>Web Development</h3>
+                        <p>Modern frontend and full-stack applications.</p>
+                    </div>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </article>
+
+                <article class="service">
+                    <span class="service-number">03</span>
+                    <div>
+                        <h3>Product Engineering</h3>
+                        <p>Developer tools and browser-native computing.</p>
+                    </div>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </article>
+
+                <article class="service">
+                    <span class="service-number">04</span>
+                    <div>
+                        <h3>AI Workflows</h3>
+                        <p>AI-assisted development and multi-model experiments.</p>
+                    </div>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </article>
+
+                <article class="service">
+                    <span class="service-number">05</span>
+                    <div>
+                        <h3>Open Technologies</h3>
+                        <p>Practical, portable and developer-friendly software.</p>
+                    </div>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- SELECTED PROJECTS -->
+
+        <section class="projects" id="projects">
+
+            <div class="section-header reveal">
+
+                <div>
+                    <div class="kicker">Selected Work</div>
+                    <h2 class="section-title">
+                        Built to be useful.
+                    </h2>
+                </div>
+
+                <a href="https://github.com/girishlade111"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="text-link">
+                    All repositories
+                    <span class="arrow">↗</span>
+                </a>
+
+            </div>
+
+            <div class="project-grid">
+
+                <!-- GB CODER -->
+
+                <a href="https://code.ladestack.in/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="project reveal">
+
+                    <div class="project-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1649451844897-8699a1d6d96d?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"
+                            alt="Laptop displaying a code editor"
+                            loading="lazy">
+
+                        <span class="project-index">01 / DEV</span>
+
+                        <div class="project-visual-title">
+                            Code<br>
+                            <span>Anywhere.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="project-meta">
+
+                        <div>
+                            <h3>GB Coder</h3>
+                            <p>Browser-based IDE</p>
+                        </div>
+
+                        <span class="circle-arrow">↗</span>
+
+                    </div>
+
+                    <p class="project-description">
+                        A browser-first development environment for
+                        writing, previewing and experimenting with code.
+                    </p>
+
+                </a>
+
+                <!-- MD2PDF -->
+
+                <a href="https://md2pdf.ladestack.in/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="project reveal">
+
+                    <div class="project-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1674910249677-39dee04274cb?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                            alt="Abstract monochrome layers and natural textures"
+                            loading="lazy">
+
+                        <span class="project-index">02 / DOCS</span>
+
+                        <div class="project-visual-title">
+                            Write.<br>
+                            <span>Publish.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="project-meta">
+
+                        <div>
+                            <h3>MD2PDF</h3>
+                            <p>Markdown publishing</p>
+                        </div>
+
+                        <span class="circle-arrow">↗</span>
+
+                    </div>
+
+                    <p class="project-description">
+                        Transform Markdown documentation into
+                        professional, portable PDF documents.
+                    </p>
+
+                </a>
+
+                <!-- LADESTACK -->
+
+                <a href="https://ladestack.in/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="project reveal">
+
+                    <div class="project-image">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1675012848706-ff1b1fd7c675?auto=format&amp;fit=crop&amp;w=900&amp;q=80"
+                            alt="Futuristic architectural facade"
+                            loading="lazy">
+
+                        <span class="project-index">03 / TOOLS</span>
+
+                        <div class="project-visual-title">
+                            Tools for<br>
+                            <span>Builders.</span>
+                        </div>
+
+                    </div>
+
+                    <div class="project-meta">
+
+                        <div>
+                            <h3>LadeStack</h3>
+                            <p>Product ecosystem</p>
+                        </div>
+
+                        <span class="circle-arrow">↗</span>
+
+                    </div>
+
+                    <p class="project-description">
+                        An independent ecosystem of developer utilities,
+                        productivity applications and creative tools.
+                    </p>
+
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- ADDITIONAL PRODUCTS -->
+
+        <section class="ecosystem" aria-label="More LadeStack products">
+
+            <a href="https://pdf.ladestack.in/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="ecosystem-link">
+
+                <div>
+                    <h3>LS PDF</h3>
+                    <p>Browser-based document utilities</p>
+                </div>
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+            <a href="https://img.ladestack.in/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="ecosystem-link">
+
+                <div>
+                    <h3>LS Image Compressor</h3>
+                    <p>Client-side image optimization</p>
+                </div>
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+            <a href="https://resume.ladestack.in/"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="ecosystem-link">
+
+                <div>
+                    <h3>Swift Resume</h3>
+                    <p>Professional resume builder</p>
+                </div>
+
+                <span class="arrow">↗</span>
+
+            </a>
+
+        </section>
+
+        <!-- PHILOSOPHY -->
+
+        <section class="philosophy" id="philosophy">
+
+            <div class="philosophy-copy reveal">
+
+                <div class="kicker">Design Philosophy</div>
+
+                <h2 class="section-title">
+                    Less noise.<br>
+                    <span>More impact.</span>
+                </h2>
+
+                <p>
+                    Great software shouldn't be complicated.
+                    I believe technology should remove barriers,
+                    respect users and make meaningful work easier.
+                </p>
+
+            </div>
+
+            <div class="principles">
+
+                <article class="principle">
+                    <span>01</span>
+                    <div>
+                        <h3>Utility before hype.</h3>
+                        <p>
+                            Solve real problems with purposeful
+                            functionality and thoughtful design.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="principle">
+                    <span>02</span>
+                    <div>
+                        <h3>Privacy by architecture.</h3>
+                        <p>
+                            Prefer local processing and greater user control
+                            wherever technically practical.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="principle">
+                    <span>03</span>
+                    <div>
+                        <h3>Always keep building.</h3>
+                        <p>
+                            Experiment, test, refine and turn
+                            creative ideas into working products.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+
+        <section class="contact" id="contact">
+
+            <div class="contact-content reveal">
+
+                <div class="kicker">Start a Conversation</div>
+
+                <h2 class="section-title">
+                    Let's build<br>
+                    <span>what's next.</span>
+                </h2>
+
+                <p>
+                    Have an interesting idea?<br>
+                    Let's turn possibilities into products.
+                </p>
+
+                <div class="contact-actions">
+
+                    <a href="mailto:admin@ladestack.in" class="button">
+                        Get in touch
+                        <span class="arrow">↗</span>
+                    </a>
+
+                    <button id="copyEmail" class="copy-button">
+                        Copy email
+                    </button>
+
+                </div>
+
+                <div id="copy-status" role="status" aria-live="polite"></div>
+
+            </div>
+
+            <div class="contact-art">
+
+                <img
+                    src="https://images.unsplash.com/photo-1701105040869-40cb9a5bbe6c?auto=format&amp;fit=crop&amp;w=1200&amp;q=85"
+                    alt="Dark abstract textured rock surface"
+                    loading="lazy">
+
+                <div class="contact-mark" aria-hidden="true">↗</div>
+
+                <div class="contact-coordinate mono">
+                    Girish Lade<br>
+                    Maharashtra, India<br>
+                    Creating without boundaries.
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <a href="#top" class="logo">
+            LADE<span>/</span>
+        </a>
+
+        <div class="socials">
+
+            <a href="https://github.com/girishlade111"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub
+            </a>
+
+            <a href="https://www.linkedin.com/in/girish-lade/"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn
+            </a>
+
+            <a href="https://www.instagram.com/girish_lade_/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Instagram
+            </a>
+
+            <a href="https://codepen.io/Girish-Lade-the-looper"
+               target="_blank"
+               rel="noopener noreferrer">
+                CodePen
+            </a>
+
+        </div>
+
+        <div class="copyright">
+            © <span id="year">2026</span> Girish Lade
+        </div>
+
+        <a href="#top" class="back-top" aria-label="Back to top">
+            ↑
+        </a>
+
+    </footer>
+
+</div>
+
+<script>
+
+/* Dynamic copyright */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+/* Mobile navigation */
+
+const menuToggle = document.getElementById("menuToggle");
+const navigation = document.getElementById("navigation");
+
+function closeMenu() {
+    navigation.classList.remove("open");
+    menuToggle.setAttribute("aria-expanded", "false");
+    menuToggle.setAttribute("aria-label", "Open navigation");
+    menuToggle.textContent = "☰";
+}
+
+menuToggle.addEventListener("click", () => {
+    const isOpen = navigation.classList.toggle("open");
+
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    menuToggle.setAttribute(
+        "aria-label",
+        isOpen ? "Close navigation" : "Open navigation"
+    );
+
+    menuToggle.textContent = isOpen ? "×" : "☰";
+});
+
+navigation.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", closeMenu);
+});
+
+document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+        closeMenu();
+    }
+});
+
+window.addEventListener("resize", () => {
+    if (window.innerWidth > 780) closeMenu();
+});
+
+/* Page scroll progress */
+
+const progress = document.getElementById("progress");
+
+function updateProgress() {
+    const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+
+    const percentage = scrollable > 0
+        ? (window.scrollY / scrollable) * 100
+        : 0;
+
+    progress.style.width =
+        Math.max(0, Math.min(100, percentage)) + "%";
+}
+
+window.addEventListener("scroll", updateProgress, {
+    passive: true
+});
+
+window.addEventListener("resize", updateProgress);
+
+updateProgress();
+
+/* Scroll reveal */
+
+if (
+    "IntersectionObserver" in window &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+) {
+    document.documentElement.classList.add("js");
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.08
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+        observer.observe(element);
+    });
+}
+
+/* Copy email */
+
+const copyButton = document.getElementById("copyEmail");
+const copyStatus = document.getElementById("copy-status");
+
+copyButton.addEventListener("click", async () => {
+
+    const email = "admin@ladestack.in";
+
+    try {
+        await navigator.clipboard.writeText(email);
+
+        copyButton.textContent = "Copied!";
+        copyStatus.textContent = "Email address copied.";
+
+    } catch {
+        copyStatus.textContent = email;
+    }
+
+    setTimeout(() => {
+        copyButton.textContent = "Copy email";
+    }, 2500);
+});
+
+/* Graceful image fallback */
+
+document.querySelectorAll("img").forEach(img => {
+
+    function handleImageError() {
+        img.style.visibility = "hidden";
+    }
+
+    img.addEventListener("error", handleImageError);
+
+    if (img.complete && img.naturalWidth === 0) {
+        handleImageError();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
